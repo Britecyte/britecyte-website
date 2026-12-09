@@ -48,6 +48,9 @@ function trackBritecyteEvent(eventName, targetId, targetLabel) {
 }
 
 function initBritecyteAnalytics() {
+  const path = window.location.pathname || "/";
+  trackBritecyteEvent("site_page_view", `page:${analyticsSlug(path) || "home"}`, path);
+
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href]');
     if (!link) return;
