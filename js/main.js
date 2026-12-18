@@ -152,6 +152,8 @@ function initContactForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
+    if (form.elements.company && form.elements.company.value) return;
+
     if (success) success.hidden = true;
     if (error) error.hidden = true;
     if (submitBtn) submitBtn.textContent = 'Sending…';
