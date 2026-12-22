@@ -191,8 +191,13 @@ function initContactForm() {
       form.reset();
       if (success) success.hidden = false;
       trackBritecyteEvent("contact_form_success", `contact-${analyticsSlug(subjectLabel)}`, `Contact form: ${subjectLabel}`);
-    } catch {
-      if (error) error.hidden = false;
+    } catch (err) {
+      if (error) {
+        error.textContent = err.message && err.message !== 'Submit failed'
+          ? err.message
+          : 'Something went wrong. Please try again or email us directly.';
+        error.hidden = false;
+      }
     } finally {
       fields.forEach((el) => { el.disabled = false; });
       if (submitBtn) submitBtn.textContent = defaultBtnLabel;
